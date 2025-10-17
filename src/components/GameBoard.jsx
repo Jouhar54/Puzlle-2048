@@ -2,14 +2,26 @@ import { useEffect, useCallback } from 'react';
 import Tile from './Tile';
 import useGame from '../hooks/useGame';
 
-export default function GameBoard({ boardSize = 4 }) {
-  const { board, score, highScore, won, gameOver, restart, tryMove, undo, canUndo } = useGame(boardSize);
+export default function GameBoard() {
+  const { board, score, highScore, won, gameOver, restart, tryMove, undo, canUndo } = useGame(4);
 
   const handleKey = useCallback((e) => {
-    if (e.key === 'ArrowLeft') tryMove('left');
-    if (e.key === 'ArrowRight') tryMove('right');
-    if (e.key === 'ArrowUp') tryMove('up');
-    if (e.key === 'ArrowDown') tryMove('down');
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      tryMove('left');
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      tryMove('right');
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      tryMove('up');
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      tryMove('down');
+    }
   }, [tryMove]);
 
   useEffect(() => {
@@ -20,53 +32,48 @@ export default function GameBoard({ boardSize = 4 }) {
 
 
   return (
-    <div className="flex flex-col items-center space-y-4 mt-6">
-      <div className="flex items-center justify-between w-80">
+    <div className="flex flex-col items-center space-y-6 mt-6">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-lg">
         <div className="flex gap-4">
-          <div className="bg-[#bbada0] text-white px-4 py-2 rounded-md font-bold">
+          <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-bold shadow-lg">
             Score: {score}
           </div>
-          <div className="bg-[#8f7a66] text-white px-4 py-2 rounded-md font-bold">
+          <div className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-xl font-bold shadow-lg">
             Best: {highScore}
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             onClick={undo}
             disabled={!canUndo}
-            className="bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white px-4 py-2 rounded-md font-semibold"
+            className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-500 text-white px-5 py-3 rounded-xl font-semibold shadow-lg transition-all duration-200"
           >
             Undo
           </button>
           <button
             onClick={restart}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md font-semibold"
+            className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-5 py-3 rounded-xl font-semibold shadow-lg transition-all duration-200"
           >
             Restart
           </button>
         </div>
       </div>
 
-      <div
-        className="grid gap-2 bg-[#bbada0] p-3 rounded-lg"
-        style={{
-          gridTemplateColumns: `repeat(${boardSize}, 1fr)`,
-        }}
-      >
+      <div className="grid grid-cols-4 gap-3 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 p-4 rounded-2xl shadow-2xl border border-slate-600">
         {board.flat().map((v, idx) => (
           <Tile key={idx} value={v} />
         ))}
       </div>
 
-      <div className="grid grid-cols-3 gap-1 w-32 mt-3">
+      <div className="grid grid-cols-3 gap-2 w-40 mt-4">
         <div></div>
-        <button className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400" onClick={() => tryMove('up')}>↑</button>
+        <button className="px-4 py-3 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-500 hover:to-cyan-500 text-white rounded-xl font-bold shadow-lg transition-all duration-200 text-xl" onClick={() => tryMove('up')}>↑</button>
         <div></div>
-        <button className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400" onClick={() => tryMove('left')}>←</button>
+        <button className="px-4 py-3 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white rounded-xl font-bold shadow-lg transition-all duration-200 text-xl" onClick={() => tryMove('left')}>←</button>
         <div></div>
-        <button className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400" onClick={() => tryMove('right')}>→</button>
+        <button className="px-4 py-3 bg-gradient-to-r from-violet-400 to-purple-400 hover:from-violet-500 hover:to-purple-500 text-white rounded-xl font-bold shadow-lg transition-all duration-200 text-xl" onClick={() => tryMove('right')}>→</button>
         <div></div>
-        <button className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400" onClick={() => tryMove('down')}>↓</button>
+        <button className="px-4 py-3 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white rounded-xl font-bold shadow-lg transition-all duration-200 text-xl" onClick={() => tryMove('down')}>↓</button>
         <div></div>
       </div>
 
